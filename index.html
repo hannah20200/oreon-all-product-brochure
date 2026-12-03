@@ -1,0 +1,701 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>OREON Product Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: a two-page printed spread (taller than A4, 1:1.66) on a neutral desk.
+   Page type and spacing are sized in container units so the spread scales as one object;
+   below ~480px each page switches to two columns with readable minimum sizes.
+   Pages stay paper-white in both themes; only the desk around them follows the theme. */
+:root {
+  --desk: #E4E8EE;
+  --bar: #FFFFFF;
+  --fg: #12233F;
+  --muted: #5B687C;
+  --line: #CBD3DD;
+  --shadow: 0 2px 4px rgba(18, 35, 63, .10), 0 18px 48px rgba(18, 35, 63, .16);
+  --ink: #12233F;
+  --ink-soft: #44536B;
+  --ink-faint: #6B7A90;
+  --rule: #AEB8C5;
+  --paper: #FFFFFF;
+  --well: #EEF1F4;
+  --teal: #0E7C86;
+  --navy-0: #0A1730;
+  --navy-1: #12233F;
+  --font: "Outfit", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk: #0C131E; --bar: #131B28; --fg: #EDF1F6; --muted: #9AA7B9; --line: #26344A;
+    --shadow: 0 2px 4px rgba(0, 0, 0, .5), 0 18px 48px rgba(0, 0, 0, .55);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --desk: #0C131E; --bar: #131B28; --fg: #EDF1F6; --muted: #9AA7B9; --line: #26344A;
+  --shadow: 0 2px 4px rgba(0, 0, 0, .5), 0 18px 48px rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--desk); color: var(--fg);
+  font-family: var(--font); font-size: 14px; line-height: 1.5;
+}
+.wrap {
+  max-width: 1380px; margin-inline: auto; padding-block: 28px 44px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* desk header */
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.005em; text-wrap: balance; }
+.top p { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* spread */
+.spread { display: grid; grid-template-columns: 1fr 1fr; box-shadow: var(--shadow); }
+@media (max-width: 1000px) { .spread { grid-template-columns: 1fr; gap: 18px; box-shadow: none; } .page { box-shadow: var(--shadow); } .page::after { display: none; } }
+
+.page {
+  container-type: inline-size; position: relative; display: flex; flex-direction: column;
+  width: 100%; min-width: 0; justify-self: stretch; align-self: stretch; aspect-ratio: 1 / 1.66; background: var(--paper); color: var(--ink);
+}
+.page::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5cqw; pointer-events: none; z-index: 2; }
+.page.l::after { right: 0; background: linear-gradient(to left, rgba(18, 35, 63, .13), transparent); }
+.page.r::after { left: 0; background: linear-gradient(to right, rgba(18, 35, 63, .13), transparent); }
+
+/* header band */
+.band {
+  position: relative; overflow: hidden; flex: none; min-height: 37.5cqw;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 3cqw;
+  padding: 4.4cqw 6cqw 4.6cqw; color: #fff;
+  background: linear-gradient(135deg, var(--navy-0) 0%, var(--navy-1) 52%, #0D6C77 125%);
+}
+.l .band { --fx: 100%; }
+.r .band { --fx: 0%; }
+.band::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-radial-gradient(circle at var(--fx) -25%, transparent 0 1.2cqw, rgba(255, 255, 255, .075) 1.2cqw 1.32cqw);
+  -webkit-mask-image: radial-gradient(circle at var(--fx) -25%, #000 0, transparent 78%);
+  mask-image: radial-gradient(circle at var(--fx) -25%, #000 0, transparent 78%);
+}
+.band > * { position: relative; z-index: 1; }
+.mark { font-size: clamp(10px, 1.9cqw, 15px); letter-spacing: .3em; font-weight: 700; text-transform: uppercase; }
+.mark span { font-weight: 300; letter-spacing: .22em; margin-left: .9em; opacity: .85; }
+.title { margin: 0; font-size: clamp(24px, 6.3cqw, 48px); font-weight: 300; letter-spacing: .005em; line-height: 1.05; }
+.title b { font-weight: 700; }
+.sub { margin: 1.4cqw 0 0; font-size: clamp(11px, 1.75cqw, 14px); font-weight: 300; letter-spacing: .04em; color: rgba(255, 255, 255, .8); }
+.plat { display: flex; flex-direction: column; gap: 1.6cqw; }
+.platl { font-size: clamp(9px, 1.45cqw, 12px); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
+.chips { display: flex; flex-wrap: wrap; gap: 1.2cqw; max-width: 66cqw; margin: 0; padding: 0; list-style: none; }
+.chips li {
+  font-size: clamp(11px, 2cqw, 16px); font-weight: 500; letter-spacing: .02em; line-height: 1;
+  padding: .9cqw 2cqw; border-radius: 999px; border: max(1px, .15cqw) solid rgba(255, 255, 255, .55); color: #fff;
+}
+.eyebrow { font-size: clamp(10px, 1.7cqw, 14px); letter-spacing: .22em; text-transform: uppercase; font-weight: 500; color: rgba(255, 255, 255, .82); }
+.bt { display: flex; justify-content: space-between; align-items: flex-start; gap: 3cqw; }
+.qr { display: flex; align-items: center; gap: 1.8cqw; }
+.qrt { display: flex; flex-direction: column; gap: .4cqw; text-align: right; }
+.qrt b { font-size: clamp(9px, 1.5cqw, 12px); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+.qrt span { font-size: clamp(9px, 1.4cqw, 11.5px); letter-spacing: .04em; color: rgba(255, 255, 255, .78); }
+.qr svg { display: block; flex: none; width: clamp(64px, 11.5cqw, 96px); height: auto; background: #fff; border-radius: max(3px, .7cqw); }
+
+/* body */
+.body { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 6cqw; padding: 6cqw 6cqw 3cqw; }
+.lab {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 2cqw;
+  padding-bottom: 1cqw; margin-bottom: 3.4cqw; border-bottom: max(1px, .15cqw) solid var(--rule);
+}
+.lab h2 { margin: 0; font-size: clamp(12px, 2.05cqw, 16px); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.lab span { font-size: clamp(10px, 1.5cqw, 12px); color: var(--ink-faint); letter-spacing: .04em; }
+
+.grid { display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); gap: 4.2cqw 1.6cqw; }
+.c4 { --c: 4; --th: 18.4cqw; }
+.c3s { --c: 3; --th: 19cqw; }
+.c3 { --c: 3; --th: 21cqw; }
+.it { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .55cqw; min-width: 0; }
+.thw { position: relative; width: var(--th); max-width: 100%; margin-bottom: 1.3cqw; }
+.th {
+  position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: var(--well); border: max(2px, .3cqw) solid var(--pc); display: grid; place-items: center;
+}
+.th img { position: absolute; inset: 0; margin: auto; display: block; height: 74%; width: auto; max-width: 74%; object-fit: contain; mix-blend-mode: multiply; }
+.th img.wide { width: 80%; height: auto; max-width: 80%; }
+.th img.long { height: 88%; }
+.th img.cover { width: 100%; height: 100%; max-width: none; object-fit: cover; mix-blend-mode: normal; }
+.th.ph { background: linear-gradient(160deg, #F5F7FA, var(--well)); color: var(--pc); font-weight: 300; letter-spacing: .14em; font-size: clamp(10px, 2.5cqw, 19px); text-align: center; }
+.ce {
+  position: absolute; top: -.6cqw; right: -.6cqw; z-index: 1; width: 5cqw; height: 5cqw; min-width: 22px; min-height: 22px;
+  display: grid; place-items: center; border-radius: 50%; background: var(--paper); color: var(--ink);
+  border: max(1px, .2cqw) solid var(--ink); font-size: clamp(8px, 1.55cqw, 12px); font-weight: 700; letter-spacing: .02em;
+}
+.nm { font-size: clamp(11px, 2cqw, 16px); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.sp { font-size: clamp(10px, 1.55cqw, 13px); color: var(--ink-soft); line-height: 1.3; text-wrap: balance; }
+.ty { font-size: clamp(10px, 1.5cqw, 12.5px); color: var(--ink-faint); line-height: 1.3; text-wrap: balance; }
+
+.foot {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; padding: 0 6cqw 3.4cqw;
+  font-size: clamp(9px, 1.4cqw, 12px); color: var(--ink-faint); letter-spacing: .04em;
+}
+.foot b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.r .foot { flex-direction: row-reverse; }
+
+@container (max-width: 440px) {
+  .c4, .c3, .c3s { --c: 2; --th: 34cqw; }
+  .grid { gap: 7cqw 3cqw; }
+  .body { padding-top: 7cqw; gap: 8cqw; }
+  .band { padding: 6cqw 6cqw 6.4cqw; min-height: 36cqw; }
+  .lab { margin-bottom: 5.5cqw; }
+}
+
+[hidden] { display: none !important; }
+.th img.nomul, .dt img.nomul { mix-blend-mode: normal; filter: drop-shadow(0 3px 5px rgba(18, 35, 63, .28)); }
+/* ===== tab bar ===== */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bar); }
+.tabbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; height: 46px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.tabbar .in { max-width: 1380px; margin-inline: auto; height: 100%; display: flex; align-items: stretch; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.tabbar .in::-webkit-scrollbar { display: none; }
+.tabbar a { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500; white-space: nowrap; box-shadow: inset 0 -3px 0 transparent; }
+.tabbar a:hover { color: var(--fg); }
+.tabbar a[aria-current="page"] { color: var(--fg); font-weight: 700; box-shadow: inset 0 -3px 0 var(--teal); }
+.tabbar small { font-size: 11px; font-weight: 500; color: var(--muted); }
+
+/* ===== web catalog tab ===== */
+#v-dev { --d-bg: #F4F6F8; --d-surface: #FFFFFF; --d-ink: #12233F; --d-soft: #44536B; --d-faint: #66758B; --d-line: #D9E0E7; --d-teal: #0E7C86; --tabh: 47px;
+  background: var(--d-bg); color: var(--d-ink); min-height: 100vh; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #v-dev { --d-bg: #0E1622; --d-surface: #141F30; --d-ink: #EDF1F6; --d-soft: #B4BFCE; --d-faint: #8A98AD; --d-line: #26344A; --d-teal: #33B6BD; }
+}
+:root[data-theme="dark"] #v-dev { --d-bg: #0E1622; --d-surface: #141F30; --d-ink: #EDF1F6; --d-soft: #B4BFCE; --d-faint: #8A98AD; --d-line: #26344A; --d-teal: #33B6BD; }
+.dg { max-width: 1240px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+.dh { position: relative; overflow: hidden; color: #fff; background: linear-gradient(125deg, #0A1730 0%, #12233F 55%, #0D6C77 140%); }
+.dh::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-radial-gradient(circle at 100% -30%, transparent 0 16px, rgba(255,255,255,.065) 16px 17px);
+  -webkit-mask-image: radial-gradient(circle at 100% -30%, #000 0, transparent 72%); mask-image: radial-gradient(circle at 100% -30%, #000 0, transparent 72%); }
+.dh .dg { position: relative; z-index: 1; padding-block: 44px 36px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 32px; align-items: start; }
+.dmark { font-size: 12px; letter-spacing: .3em; font-weight: 700; text-transform: uppercase; }
+.dmark span { font-weight: 300; letter-spacing: .22em; margin-left: .9em; opacity: .85; }
+.dh h1 { margin: 22px 0 0; font-size: clamp(40px, 8vw, 92px); font-weight: 300; line-height: 1; letter-spacing: -.01em; }
+.dh h1 b { font-weight: 700; }
+.dlede { margin: 14px 0 0; font-size: clamp(14px, 1.6vw, 18px); font-weight: 300; letter-spacing: .04em; color: rgba(255,255,255,.82); }
+.dqr { display: flex; align-items: center; gap: 12px; }
+.dqr div { display: flex; flex-direction: column; gap: 2px; text-align: right; }
+.dqr b { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+.dqr span { font-size: 11px; color: rgba(255,255,255,.78); }
+.dqr svg { display: block; width: 88px; height: 88px; flex: none; background: #fff; border-radius: 8px; }
+.dfil { grid-column: 1 / -1; margin-top: 12px; }
+.dfil-l { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.74); }
+.dclr { font: inherit; font-size: 12px; letter-spacing: .02em; text-transform: none; color: #fff; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.dchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.dchip { font: inherit; font-size: 14px; font-weight: 500; line-height: 1; padding: 10px 17px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: transparent; color: #fff; cursor: pointer; transition: background .15s, color .15s; }
+.dchip:hover { background: rgba(255,255,255,.14); }
+.dchip[aria-pressed="true"] { background: #fff; color: #12233F; border-color: #fff; }
+.dchip:focus-visible, .dclr:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.dnav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--tabh)); z-index: 20; background: var(--d-bg); background: color-mix(in srgb, var(--d-bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--d-line); }
+.dnav .dg { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 10px; }
+.dnav .dg::-webkit-scrollbar { display: none; }
+.dnav button { flex: none; font: inherit; font-size: 13.5px; font-weight: 500; padding: 8px 17px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--d-soft); cursor: pointer; }
+.dnav button:hover { color: var(--d-ink); background: var(--d-surface); }
+.dnav button[aria-current="true"] { background: var(--d-ink); color: var(--d-bg); }
+.dnav button:focus-visible { outline: 2px solid var(--d-teal); outline-offset: 2px; }
+
+.ds { padding-top: 56px; scroll-margin-top: calc(var(--tabh) + 64px); }
+.dsh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-bottom: 12px; margin-bottom: 28px; border-bottom: 1px solid var(--d-line); }
+.dsh h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -.01em; }
+.dsh span { font-size: 13px; color: var(--d-faint); letter-spacing: .04em; }
+.dgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 22px; }
+@media (max-width: 1100px) { .dgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.dc { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-width: 0; transition: opacity .2s, filter .2s; }
+.dt { position: relative; display: block; aspect-ratio: 1; border-radius: 20px; overflow: hidden; isolation: isolate; margin-bottom: 12px;
+  background: #EEF1F4; background: radial-gradient(120% 90% at 50% 32%, #fff 0%, color-mix(in srgb, var(--pc) 16%, #EEF1F4) 100%);
+  box-shadow: 0 1px 2px rgba(18,35,63,.10); transition: transform .22s ease, box-shadow .22s ease; }
+.dt img { position: absolute; inset: 0; margin: auto; display: block; height: 76%; width: auto; max-width: 76%; object-fit: contain; mix-blend-mode: multiply; }
+.dt img.wide { width: 84%; height: auto; max-width: 84%; }
+.dt img.long { height: 88%; }
+.dt img.cover { width: 100%; height: 100%; max-width: none; object-fit: cover; mix-blend-mode: normal; }
+.dt .ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--pc); font-weight: 300; letter-spacing: .14em; font-size: 20px; }
+.dce { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #12233F; border: 1.5px solid #12233F; font-size: 10px; font-weight: 700; }
+.dc:hover .dt { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(18,35,63,.20); }
+.dnm { font-size: 17px; font-weight: 600; line-height: 1.2; }
+.dsp { font-size: 13.5px; color: var(--d-soft); line-height: 1.35; }
+.dty { display: inline-flex; align-items: center; gap: 7px; margin-top: 2px; font-size: 12.5px; color: var(--d-faint); }
+.dty::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pc); }
+.dc.dim { opacity: .24; filter: grayscale(.7); }
+.dc:focus-visible { outline: 2px solid var(--d-teal); outline-offset: 6px; border-radius: 14px; }
+#v-dev main { padding-bottom: 64px; }
+
+/* detail dialog */
+.dm { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; }
+.dm-bg { position: absolute; inset: 0; background: rgba(8, 16, 32, .6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.dm-p { position: relative; width: min(900px, 100%); max-height: min(88vh, 760px); overflow: auto; background: #fff; color: #12233F; border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.4);
+  display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; padding: 28px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dm-p { background: #141F30; color: #EDF1F6; } }
+:root[data-theme="dark"] .dm-p { background: #141F30; color: #EDF1F6; }
+.dm-x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; font-size: 18px; line-height: 1; background: rgba(18,35,63,.08); color: inherit; }
+.dm-x:hover { background: rgba(18,35,63,.16); }
+.dm-x:focus-visible, .dm-p:focus-visible { outline: 2px solid #0E7C86; outline-offset: 2px; }
+.dm-img { align-self: start; }
+.dm-img .dt { margin: 0; box-shadow: none; }
+.dm-type { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .72; }
+.dm-type::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--pc); }
+.dm-body h3 { margin: 8px 0 0; font-size: clamp(26px, 4vw, 36px); font-weight: 600; line-height: 1.1; letter-spacing: -.01em; padding-right: 36px; }
+.dm-tag { margin: 10px 0 0; font-size: 16px; font-style: italic; opacity: .85; }
+.dm-desc { margin: 14px 0 0; font-size: 14.5px; line-height: 1.65; opacity: .9; }
+.dm-spec { margin: 18px 0 0; display: grid; gap: 0; border-top: 1px solid rgba(127,140,160,.3); }
+.dm-spec div { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 14px; padding: 9px 0; border-bottom: 1px solid rgba(127,140,160,.3); font-size: 13.5px; }
+.dm-spec dt { opacity: .65; } .dm-spec dd { margin: 0; font-weight: 500; }
+.dm-lab { margin: 20px 0 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+.dm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.dm-chips li { font-size: 12.5px; padding: 6px 12px; border-radius: 999px; background: rgba(127,140,160,.16); }
+.dm-note { margin: 18px 0 0; font-size: 13px; opacity: .7; }
+@media (max-width: 700px) {
+  .dh .dg { grid-template-columns: 1fr; padding-block: 32px 28px; }
+  .dqr { justify-self: start; flex-direction: row-reverse; } .dqr div { text-align: left; }
+  .dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .dnm { font-size: 15.5px; } .dsp { font-size: 12.5px; }
+  .dm { place-items: end center; padding: 0; }
+  .dm-p { grid-template-columns: 1fr; gap: 18px; padding: 20px 18px 28px; border-radius: 22px 22px 0 0; max-height: 90vh; }
+  .dm-img { max-width: 220px; }
+  .dm-spec div { grid-template-columns: minmax(0, 110px) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .dt, .dc, .dchip { transition: none; } .dc:hover .dt { transform: none; } }
+
+/* ===== book tab ===== */
+#v-book { background: #1B2432; color: #fff; min-height: calc(100vh - 47px); }
+.bk-bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 46px); z-index: 20; background: #141C28; border-bottom: 1px solid rgba(255,255,255,.08); }
+.bk-bar .in { max-width: 1380px; margin-inline: auto; display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }
+.bk-btn { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: transparent; color: #fff; cursor: pointer; }
+.bk-btn:hover:not(:disabled) { background: rgba(255,255,255,.12); }
+.bk-btn:disabled { opacity: .3; cursor: default; }
+.bk-btn:focus-visible, .bk-toc button:focus-visible { outline: 2px solid #33B6BD; outline-offset: 2px; }
+.bk-stat { flex: none; min-width: 84px; text-align: center; font-size: 13px; color: #B4BFCE; font-variant-numeric: tabular-nums; }
+.bk-toc { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.bk-toc::-webkit-scrollbar { display: none; }
+.bk-toc button { flex: none; font: inherit; font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #B4BFCE; cursor: pointer; white-space: nowrap; }
+.bk-toc button:hover { color: #fff; background: rgba(255,255,255,.10); }
+.bk-toc button[aria-current="true"] { background: #fff; color: #12233F; }
+.bk-stage { overflow-x: clip; max-width: 1380px; margin-inline: auto; height: calc(100vh - 47px - 59px - 46px); min-height: 440px; padding: 14px max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px)); }
+.bk { width: 100%; height: 100%; transition: transform .55s ease; }
+@media (prefers-reduced-motion: reduce) { .bk { transition: none; } }
+.bk .bpg { background: #fff; overflow: hidden; }
+.bk-hot { position: absolute; z-index: 2; padding: 0; border: 0; border-radius: 1.6%/1.2%; background: transparent; cursor: pointer; transition: background .15s, box-shadow .15s; }
+.bk-hot:hover { background: rgba(14,124,134,.07); box-shadow: inset 0 0 0 2px rgba(14,124,134,.55); }
+.bk-hot:focus-visible { outline: 2px solid #33B6BD; outline-offset: 2px; }
+.bk .bpg img { display: block; width: 100%; height: 100%; object-fit: fill; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.bk-hint { margin: 0; height: 46px; display: grid; place-items: center; font-size: 12.5px; color: #8E9BB0; }
+.bk-zv { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: rgba(10,16,26,.97); }
+.bk-zv-top { flex: none; background: #0A101A; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 10px) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px)); font-size: 13px; color: #B4BFCE; }
+.bk-zv-sc { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 20px); }
+.bk-zv-sc img { display: block; width: min(1000px, 100%); height: auto; margin: 0 auto 14px; background: #fff; }
+@media (max-width: 700px) {
+  .bk-zv-sc img { width: 200vw; max-width: none; margin: 0 0 14px; }
+  body.view-book .tabbar, body.view-book::before { display: none; }
+  body.view-book .bk-bar { top: env(safe-area-inset-top, 0px); }
+  .bk-bar .in { gap: 8px; padding-block: 8px; }
+  .bk-btn { width: 36px; height: 36px; }
+  .bk-stat { min-width: 58px; font-size: 12.5px; }
+  .bk-stage { height: calc(100vh - 52px - 34px); height: calc(100dvh - 52px - 34px); min-height: 360px; padding: 6px max(4px, env(safe-area-inset-right, 0px)) 0 max(4px, env(safe-area-inset-left, 0px)); }
+  .bk-hint { height: 34px; font-size: 11.5px; padding-inline: 12px; text-align: center; line-height: 1.35; }
+  #v-book { min-height: 100vh; }
+}
+.bk-strip { display: none; }
+@media (max-width: 700px) {
+  #v-book:not([hidden]) { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 0; }
+  .bk-bar { flex: none; }
+  .bk-stage { flex: 1 1 0; height: auto; min-height: 0; width: 100%; padding-block: 8px; }
+  .bk-strip { flex: none; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 12px max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px)); background: #141C28; border-top: 1px solid rgba(255,255,255,.08); }
+  .bk-strip::-webkit-scrollbar { display: none; }
+  .bk-th { flex: none; position: relative; width: 62px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #8E9BB0; font: inherit; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .bk-th img { display: block; width: 62px; height: 88px; object-fit: cover; border-radius: 4px; background: #2A3444; outline: 2px solid transparent; outline-offset: 1px; opacity: .72; }
+  .bk-th[aria-current="true"] { color: #fff; font-weight: 600; }
+  .bk-th[aria-current="true"] img { outline-color: #33B6BD; opacity: 1; }
+  .bk-th:focus-visible img { outline-color: #fff; }
+  .bk-hint { display: none; }
+  .bk-stage { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); overflow: hidden; }
+}
+.bk-fail { padding: 60px 20px; text-align: center; color: #B4BFCE; }
+</style>
+
+
+<div class="wrap" id="v-print">
+  <header class="top">
+    <h1>OREON Product Portfolio</h1>
+  </header>
+
+  <main class="spread" id="spread" aria-label="OREON 제품 포트폴리오 펼침면"></main>
+</div>
+
+<div id="v-dev" hidden></div>
+
+<div id="v-book" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+(function () {
+  var COLORS = { organex: "#7C6FE0", pinklla: "#2E8B57", plore: "#3B82C4", ijuv: "#C4762E", pnad: "#B23A6B", ilead: "#2D5FE0", ileadx: "#2D5FE0", ileadss: "#2D5FE0", ilead70: "#2D5FE0", ilead100: "#2D5FE0", inova: "#1CA7C4", cahafill: "#6B4EE0", collaborne: "#1F9E7A", exojuv: "#4FA37A", aesplla: "#0E7C86", hejeubo: "#6BA43A", lidocaine: "#3C78B4", optipen: "#5B6B7F" };
+
+  var P = {
+    aesplla:  { name: "aesPlla", spec: "150 mg PLLA · 365 mg vial", type: "PLLA Collagen Stimulator", cat: "PLLA", img: "aesplla", ce: true },
+    pinklla:  { name: "PiNkLLA", spec: "PLLA + PN · 30–50 µm", type: "PLLA + PN Biostimulator", cat: "PLLA + PN", img: "pinklla" },
+    plore:    { name: "PLORÉ", spec: "50 mg PLLA + 8 mg HA", type: "PLLA + HA Hybrid", cat: "PLLA + HA", img: "plore", cover: true },
+    ilead:    { name: "iLEAD®", spec: "1 mL · 24 mg/mL HA", type: "HA Dermal Filler", cat: "HA", img: "ilead" },
+    ileadx:   { name: "iLEAD® X", spec: "10 mL · 24 mg/mL HA", type: "HA Body Filler", cat: "HA", img: "ileadx" },
+    ileadss:  { name: "iBody® SS", spec: "55 mL · 24 mg/mL HA", type: "HA Body Filler", cat: "HA", img: "ibodyss", long: true },
+    ilead70:  { name: "iLEAD® 70", spec: "70 mL · 24 mg/mL HA", type: "HA Body Filler", cat: "HA", img: "ilead70" },
+    ilead100: { name: "iLEAD® 100", spec: "100 mL · 24 mg/mL HA", type: "HA Body Filler", cat: "HA", img: "ilead100" },
+    cahafill: { name: "CAHAFiLL", spec: "24 mg/mL HA + 3% CaHA", type: "CaHA Hybrid Filler", cat: "CaHA", img: "cahafill" },
+    organex:  { name: "ORGANEX", spec: "Collagen · GAGs · Proteoglycans", type: "ECM Skin Booster", cat: "ECM", img: "organex" },
+    ijuv:     { name: "i·JUV™", spec: "PN 2 mg/mL · 1.1 mL", type: "PN Skin Booster", cat: "PN", img: "ijuv" },
+    pnad:     { name: "PNAD", spec: "NAD+ · NMN · PN · HA", type: "NAD+ Skin Booster", cat: "NAD+", img: "pnad" },
+    inova:    { name: "i·NOVA", spec: "2.5 mL · High + Low MW HA", type: "Hybrid HA Skin Booster", cat: "Hybrid HA", img: "inova" },
+    collaborne:{ name: "COLLABORNE", spec: "rH Collagen I + III", type: "Recombinant Collagen Booster", cat: "Recombinant Collagen", img: "collaborne" },
+    exojuv:   { name: "EXOJUV", spec: "1×10⁸ particles/mL", type: "Plant Exosome Treatment", cat: "Plant Exosome", img: "exojuv", wide: true },
+    hejeubo:  { name: "Hejeubo", spec: "100 units / vial", type: "Botulinum Toxin", img: "hejeubo" },
+    lidocaine: { name: "Lidocaine Cream", spec: "500 g · bucket", type: "Topical Anesthetic", img: "lidocaine", nomul: true },
+    optipen:  { name: "OptiPen (NovaPen)", spec: "Lipolysis, Anti-wrinkle,\nWhitening", type: "Cartridge-Based Pen Injector", img: "optipen", wide: true, nomul: true }
+  };
+
+  var LEFT = [
+    { label: "Filler", note: "HA · CaHA", cols: "c3s", ids: ["ilead", "ileadx", "ileadss", "ilead70", "ilead100", "cahafill"] },
+    { label: "Biostimulator", note: "PLLA family", cols: "c3s", ids: ["aesplla", "pinklla", "plore"] }
+  ];
+  var RIGHT = [
+    { label: "Skin Booster", note: "ECM · Collagen · NAD+ · PN · Exosome", cols: "c3", ids: ["organex", "collaborne", "pnad", "ijuv", "inova", "exojuv"] },
+    { label: "Other Products", note: "Injector · Toxin · Anesthetic", cols: "c3", ids: ["optipen", "hejeubo", "lidocaine"] }
+  ];
+
+  /* QR (33×33 modules) opening the online book: https://hannah20200.github.io/oreon-all-product-brochure/ */
+  var QR = "M0 0h7v1h-7zM10 0h4v1h-4zM17 0h5v1h-5zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h4v1h-4zM18 1h1v1h-1zM20 1h3v1h-3zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h2v1h-2zM16 2h1v1h-1zM18 2h5v1h-5zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h2v1h-2zM14 3h1v1h-1zM16 3h2v1h-2zM22 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM12 4h2v1h-2zM15 4h1v1h-1zM17 4h1v1h-1zM19 4h2v1h-2zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM13 5h4v1h-4zM18 5h1v1h-1zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM10 7h2v1h-2zM14 7h2v1h-2zM19 7h1v1h-1zM21 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM13 8h3v1h-3zM17 8h1v1h-1zM24 8h1v1h-1zM26 8h5v1h-5zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h2v1h-2zM7 9h3v1h-3zM12 9h1v1h-1zM16 9h1v1h-1zM19 9h5v1h-5zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM0 10h2v1h-2zM3 10h1v1h-1zM6 10h2v1h-2zM9 10h2v1h-2zM12 10h1v1h-1zM15 10h2v1h-2zM24 10h3v1h-3zM28 10h1v1h-1zM30 10h2v1h-2zM4 11h1v1h-1zM8 11h3v1h-3zM12 11h1v1h-1zM14 11h2v1h-2zM19 11h5v1h-5zM28 11h4v1h-4zM5 12h2v1h-2zM9 12h1v1h-1zM12 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h3v1h-3zM27 12h3v1h-3zM31 12h1v1h-1zM1 13h2v1h-2zM4 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM14 13h3v1h-3zM19 13h5v1h-5zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM0 14h2v1h-2zM3 14h1v1h-1zM6 14h2v1h-2zM12 14h2v1h-2zM20 14h1v1h-1zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM1 15h5v1h-5zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h4v1h-4zM23 15h1v1h-1zM25 15h2v1h-2zM28 15h3v1h-3zM1 16h1v1h-1zM3 16h2v1h-2zM6 16h2v1h-2zM9 16h1v1h-1zM11 16h1v1h-1zM13 16h2v1h-2zM17 16h1v1h-1zM19 16h1v1h-1zM23 16h3v1h-3zM27 16h2v1h-2zM32 16h1v1h-1zM3 17h2v1h-2zM11 17h1v1h-1zM13 17h2v1h-2zM16 17h1v1h-1zM18 17h2v1h-2zM21 17h3v1h-3zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM2 18h3v1h-3zM6 18h2v1h-2zM9 18h3v1h-3zM13 18h3v1h-3zM17 18h2v1h-2zM21 18h2v1h-2zM24 18h5v1h-5zM30 18h2v1h-2zM0 19h2v1h-2zM5 19h1v1h-1zM7 19h2v1h-2zM10 19h2v1h-2zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM27 19h4v1h-4zM32 19h1v1h-1zM0 20h4v1h-4zM6 20h2v1h-2zM11 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM23 20h3v1h-3zM27 20h3v1h-3zM0 21h2v1h-2zM7 21h2v1h-2zM14 21h2v1h-2zM17 21h5v1h-5zM23 21h1v1h-1zM25 21h2v1h-2zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM13 22h3v1h-3zM18 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM12 23h4v1h-4zM18 23h2v1h-2zM21 23h1v1h-1zM23 23h2v1h-2zM27 23h1v1h-1zM30 23h2v1h-2zM0 24h1v1h-1zM4 24h3v1h-3zM10 24h3v1h-3zM14 24h2v1h-2zM17 24h1v1h-1zM20 24h1v1h-1zM24 24h5v1h-5zM32 24h1v1h-1zM8 25h1v1h-1zM11 25h2v1h-2zM14 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h3v1h-3zM0 26h7v1h-7zM10 26h1v1h-1zM12 26h4v1h-4zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM14 27h1v1h-1zM21 27h4v1h-4zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM11 28h1v1h-1zM13 28h3v1h-3zM17 28h2v1h-2zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM13 29h3v1h-3zM18 29h4v1h-4zM23 29h3v1h-3zM28 29h2v1h-2zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM11 30h3v1h-3zM15 30h2v1h-2zM24 30h1v1h-1zM26 30h2v1h-2zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM12 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM23 32h2v1h-2zM27 32h1v1h-1zM31 32h1v1h-1z";
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  function item(id, cols) {
+    var p = P[id], c = COLORS[id];
+    var spec = p.spec ? esc(p.spec).replace(/\n/g, "<br>") : "";
+    var thumb = p.img
+      ? '<img class="' + (p.cover ? "cover" : p.wide ? "wide" : p.long ? "long" : "") + (p.nomul ? " nomul" : "") + '" src="img/' + p.img + '.webp" alt="" loading="lazy" decoding="async">'
+      : esc(p.ph || p.name);
+    return '<div class="it" style="--pc:' + c + '">' +
+      '<div class="thw"><div class="th' + (p.img ? "" : " ph") + '">' + thumb + '</div>' + (p.ce ? '<span class="ce" title="CE">CE</span>' : "") + '</div>' +
+      '<div class="nm">' + esc(p.name) + '</div>' +
+      (spec ? '<div class="sp">' + spec + '</div>' : "") +
+      '<div class="ty">' + esc(p.type) + '</div></div>';
+  }
+  function section(s) {
+    return '<section><div class="lab"><h2>' + esc(s.label) + '</h2><span>' + esc(s.note) + '</span></div>' +
+      '<div class="grid ' + s.cols + '">' + s.ids.map(function (i) { return item(i, s.cols); }).join("") + '</div></section>';
+  }
+
+  var PLATFORMS = ["HA", "CaHA", "PLLA", "ECM", "PN", "NAD+", "Recombinant Collagen", "Plant Exosome"];
+
+  var html =
+    '<article class="page l">' +
+      '<div class="band"><div class="mark">OREON<span>Life Science</span></div>' +
+      '<div><h1 class="title">PRODUCT <b>PORTFOLIO</b></h1><p class="sub">Filler · Biostimulator · Skin Booster</p></div></div>' +
+      '<div class="body">' + LEFT.map(section).join("") + '</div>' +
+      '<div class="foot"><b>02</b><span>OREON LIFE SCIENCE</span></div>' +
+    '</article>' +
+    '<article class="page r">' +
+      '<div class="band"><div class="bt"><div class="eyebrow">At a glance</div>' +
+      '<div class="qr"><div class="qrt"><b>Online catalog</b><span>Scan to open</span></div>' +
+      '<svg viewBox="-2 -2 37 37" shape-rendering="crispEdges" role="img" aria-label="온라인 책 넘김 카탈로그로 연결되는 QR 코드"><path fill="#12233F" d="' + QR + '"/></svg></div></div>' +
+      '<div class="plat"><div class="platl">Technology platforms</div><ul class="chips">' + PLATFORMS.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></div></div>' +
+      '<div class="body">' + RIGHT.map(section).join("") + '</div>' +
+      '<div class="foot"><b>03</b><span>Product Portfolio</span></div>' +
+    '</article>';
+  var spread = document.getElementById("spread");
+  spread.innerHTML = html;
+
+  /* Side by side, keep the header bands and each pair of sections (1st with 1st, 2nd with 2nd)
+     the same height, so every section starts at the same y on both pages. */
+  function equalize(els) {
+    var h = 0, i;
+    for (i = 0; i < els.length; i++) h = Math.max(h, els[i].getBoundingClientRect().height);
+    for (i = 0; i < els.length; i++) els[i].style.minHeight = h + "px";
+  }
+  function syncLayout() {
+    var all = spread.querySelectorAll(".band, .body > section"), i, k;
+    for (i = 0; i < all.length; i++) all[i].style.minHeight = "";
+    if (!window.matchMedia("(min-width: 1001px)").matches) return;
+    var pages = spread.querySelectorAll(".page"), rows = [[]], most = 0;
+    for (i = 0; i < pages.length; i++) {
+      rows[0].push(pages[i].querySelector(".band"));
+      var secs = pages[i].querySelectorAll(".body > section");
+      most = Math.max(most, secs.length);
+      for (k = 0; k < secs.length; k++) (rows[k + 1] = rows[k + 1] || []).push(secs[k]);
+    }
+    for (k = 0; k < rows.length; k++) equalize(rows[k]);
+  }
+  syncLayout();
+  window.addEventListener("resize", syncLayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncLayout);
+
+  /* ---------- Web catalog tab ---------- */
+  var DETAIL = {"organex":{"tagline":"Rebuild the matrix. Restore skin quality.","desc":"An engineered extracellular matrix (ECM) platform — collagen, glycosaminoglycans and proteoglycans produced through controlled culture rather than donor-tissue extraction — designed to rebuild the structural foundation beneath aging skin.","specs":[["Composition","Collagen · GAGs · Proteoglycans"],["Production","Controlled culture → ECM formation → purified matrix"],["Cell viability","97.5% (D0) → 93.8% (D7)"],["Collagen I activity","~9× vs. control"],["Delivery","Needle micro-injection or cannula"],["Depth","Mid-dermal, full-face"]],"indications":["Skin structure and firmness","Elasticity","Collagen I generation","Overall skin quality"]},"pinklla":{"tagline":"PLLA collagen stimulation, PN regeneration.","desc":"A premium biostimulator combining aspherical PLLA particles with polynucleotide (PN), plus glutathione and vitamin C carried in a slow-release storage platform (CIB Technology).","specs":[["PLLA particle size","30–50 µm, aspherical"],["PN","Polynucleotide (salmon-derived)"],["Actives","Glutathione + Vitamin C (CIB Technology)"],["Dilution","4 mL sterile water, shake 1 min"],["Form","Smooth pink microspheres"]],"indications":["Fine wrinkles","Pigmentation","Whitening","Redness","Elasticity","Acne and scar"]},"plore":{"tagline":"Long-term stimulation, immediate hydration.","desc":"A hybrid bio-stimulator integrating Poly-L-Lactic Acid with non-crosslinked sodium hyaluronate — bead-shaped PLLA particles for reduced nodule risk, paired with HA for immediate comfort.","specs":[["Actives","50 mg PLLA + 8 mg HA"],["Particle size","20–40 µm, bead-shaped"],["Reconstitution","6 mL saline, 5 minutes"],["Collagen activation","1.4× vs. PDLA (brochure)"],["Duration","~6 months"]],"indications":["Skin brightening","Pore tightening","Fine wrinkles","Scar treatment","Elasticity"]},"ijuv":{"tagline":"Polynucleotide repair, four sessions.","desc":"A PN (polynucleotide) skin-rejuvenation treatment for the eye and face area, promoting epithelialization and faster collagen formation across a defined four-session protocol.","specs":[["Composition","PN 2 mg/mL"],["Application","Eye / face"],["Protocol","4 treatments, 2-week intervals"],["Presentation","1.1 mL pre-filled syringe"]],"indications":["Rejuvenation","Recovery","Elasticity","Tone & texture"]},"pnad":{"tagline":"Cellular energy, not just hydration.","desc":"A NAD+-based skin booster built on Dual Energy Renewal Technology™ — NAD+ for immediate cellular activation, NMN for sustained replenishment, PN and HA for repair and hydration.","specs":[["Energy core","NAD+ (instant) + NMN (sustained)"],["Repair support","PN + HA"],["NAD+ decline","~50% reduction by age 50 (brochure)"],["Format","Pre-filled syringe or vial"]],"indications":["Radiance / even tone","Texture refinement","Elasticity","Deep hydration"]},"ilead":{"tagline":"Monophasic HA, engineered for uniformity.","desc":"A monophasic, cohesive, polydensified HA filler produced via a two-stage BDDE cross-linking process and a special grinding technique for consistent injection feel across depths and areas.","specs":[["HA purity","24 mg — high purity"],["Endotoxin","< 0.025 EU/mL"],["Injection force","14.9 N (spec max 30 N)"],["pH","6.83 (spec 6.8–7.5)"],["BDDE residue","0 ppm (max 2.0 ppm)"]],"indications":["Forehead","Frown lines","Crow's feet","Nasolabial fold","Lip / philtrum","Chin","Neck lines"]},"ilead70":{"tagline":"70 mL of body-contouring volume.","desc":"A premium high-volume HA gel purpose-built for body contouring — larger fill volume than typical competitor vials, for buttock, hip, thigh and chest work.","specs":[["Format","70 mL vial"],["HA","24 mg/mL"],["Vs. competitors","70 mL vs. typical 50–60 mL"],["Cross-linking","Advanced double-stage"]],"indications":["Buttock lift / volume","Hip dip correction","Thigh & calf reshaping","Chest contouring","Post-lipo volume restoration"]},"inova":{"tagline":"Advanced hydration. Visible rejuvenation.","desc":"A next-generation Hybrid HA skin solution pairing high- and low-molecular-weight hyaluronic acid with an Advanced Bioactive Complex — bridging traditional hydration and bio-revitalization for smoother, firmer, more radiant skin.","specs":[["Format","2.5 mL pre-filled syringe"],["High MW HA","45 mg/syringe — surface hydration"],["Low MW HA","35 mg/syringe — deep hydration"],["Bioactive complex","Amino Complex · Succinic Acid · Ascorbyl Glucoside · Niacinamide"],["Positioning","Hydrate · Lift · Stimulate · Repair"]],"indications":["Hydration","Skin firmness / lift","Fine lines","Radiance / tone","Barrier repair"]},"cahafill":{"tagline":"Volume today. Collagen tomorrow.","desc":"A CaHA/HA hybrid filler pairing 24 mg/mL HA for immediate volume with a deliberately low 3% CaHA concentration for controlled, lower-nodule-risk biostimulation.","specs":[["HA","24 mg/mL — immediate volume"],["CaHA","3% — vs. 30%+ in competitors"],["Injection force","15–16 N, 27G (competitor: 20–22 N)"],["Day 0 → 6mo+","Volume → bioactivation → remodeling → support"]],"indications":["Cheeks","Nasolabial folds","Jawline","Chin"]},"collaborne":{"tagline":"Structural collagen, not extracted collagen.","desc":"A 4-in-1 structural renewal complex built on fermentation-derived recombinant Collagen I & III, with PN, HA and a peptide complex layered on top for repair, hydration and tone.","specs":[["Core","rH Collagen I + III"],["Support","PN · HA · Peptide complex"],["Source","Fermentation biotechnology"],["Collagen I role","Density & strength"],["Collagen III role","Flexibility & bounce"]],"indications":["Fine lines","Skin texture","Elasticity","Dermal density","Hydration"]},"exojuv":{"tagline":"Plant-derived exosomes, needled in.","desc":"A plant-derived exosome skin treatment, applied after micro-needling (MTS), positioned as a lower-immunogenicity alternative to synthetic nanomaterial carriers.","specs":[["Source","Plant-derived exosomes"],["Concentration","1×10⁸ particles/mL (in-vitro test)"],["Application","MTS needling, 5–10 passes"],["Needle depth","> 0.5 mm recommended"]],"indications":["Wound-healing support","General skin recovery","Post-procedure care"]},"aesplla":{"tagline":"One of the three original PLLA actives.","desc":"An injectable PLLA powder collagen stimulator positioned as a next-generation dermal filler — gradual volume restoration as the body generates its own collagen in response.","specs":[["PLLA content","150 mg"],["Vial","365 mg total powder"],["Dilution time","< 30 minutes"],["Collagen duration","2+ years (brochure)"],["Regulatory","CE Mark; FDA confirmed (brochure)"]],"indications":["Volume restoration","Wrinkle improvement","Full-face collagen stimulation"]}};
+  /* technology platforms each product belongs to (from its composition) */
+  var TECH = {
+    ilead: ["HA"], ileadx: ["HA"], ileadss: ["HA"], ilead70: ["HA"], ilead100: ["HA"], cahafill: ["HA", "CaHA"],
+    aesplla: ["PLLA"], pinklla: ["PLLA", "PN"], plore: ["PLLA", "HA"],
+    organex: ["ECM"], collaborne: ["HA", "PN", "Recombinant Collagen"], pnad: ["HA", "PN", "NAD+"], ijuv: ["PN"], inova: ["HA"], exojuv: ["Plant Exosome"],
+    optipen: [], hejeubo: [], lidocaine: []
+  };
+  var SAME_AS_70 = { ileadss: 1, ilead100: 1 };
+  var SECS = LEFT.concat(RIGHT);
+  /* Heading for a product's list in the detail dialog: Fillers = treatment areas, Biostimulators / Skin boosters = key effects, Other = uses.
+     ORGANEX, CAHAFiLL and Hejeubo are set to "Key effects" by the owner. Keep in sync with INDLAB_EXC in tools/detail.tpl.html. */
+  var IND_BY_SEC = { "Filler": "Treatment areas", "Biostimulator": "Key effects", "Skin Booster": "Key effects", "Other Products": "Uses" };
+  function indLabel(id) {
+    if (id === "organex" || id === "cahafill" || id === "hejeubo") return "Key effects";
+    for (var i = 0; i < SECS.length; i++) if (SECS[i].ids.indexOf(id) >= 0) return IND_BY_SEC[SECS[i].label] || "Indications";
+    return "Indications";
+  }
+  var sel = {};
+  var vd = document.getElementById("v-dev"), vp = document.getElementById("v-print");
+
+  function dTile(id) {
+    var p = P[id];
+    var inner = p.img ? '<img class="' + (p.cover ? "cover" : p.wide ? "wide" : p.long ? "long" : "") + (p.nomul ? " nomul" : "") + '" src="img/' + p.img + '.webp" alt="" loading="lazy" decoding="async">'
+                      : '<span class="ph">' + esc(p.ph || p.name) + '</span>';
+    return '<span class="dt">' + inner + (p.ce ? '<span class="dce" title="CE">CE</span>' : "") + '</span>';
+  }
+  function dCard(id) {
+    var p = P[id];
+    return '<button type="button" class="dc" data-id="' + id + '" style="--pc:' + COLORS[id] + '" aria-label="' + esc(p.name) + ' details">' + dTile(id) +
+      '<span class="dnm">' + esc(p.name) + '</span>' + (p.spec ? '<span class="dsp">' + esc(p.spec).replace(/\n/g, "<br>") + '</span>' : "") +
+      '<span class="dty">' + esc(p.type) + '</span></button>';
+  }
+  function dSection(s, i) {
+    return '<section class="ds" id="ds-' + i + '"><div class="dg"><div class="dsh"><h2>' + esc(s.label) + '</h2><span>' + esc(s.note) + '</span></div><div class="dgrid">' + s.ids.map(dCard).join("") + '</div></div></section>';
+  }
+  vd.innerHTML =
+    '<header class="dh"><div class="dg"><div><div class="dmark">OREON<span>Life Science</span></div><h1>PRODUCT <b>PORTFOLIO</b></h1><p class="dlede">Filler · Biostimulator · Skin Booster</p></div>' +
+    '<div class="dqr"><div><b>Online catalog</b><span>Scan to open</span></div><svg viewBox="-2 -2 37 37" shape-rendering="crispEdges" role="img" aria-label="온라인 책 넘김 카탈로그로 연결되는 QR 코드"><path fill="#12233F" d="' + QR + '"/></svg></div>' +
+    '<div class="dfil"><div class="dfil-l"><span>Filter by technology</span><button type="button" class="dclr" hidden>Clear</button></div><ul class="dchips">' +
+      PLATFORMS.map(function (t) { return '<li><button type="button" class="dchip" aria-pressed="false" data-t="' + esc(t) + '">' + esc(t) + '</button></li>'; }).join("") + '</ul></div></div></header>' +
+    '<nav class="dnav" aria-label="Sections"><div class="dg">' + SECS.map(function (s, i) { return '<button type="button" data-s="' + i + '">' + esc(s.label) + '</button>'; }).join("") + '</div></nav>' +
+    '<main>' + SECS.map(dSection).join("") + '</main>';
+
+  function applyFilter() {
+    var keys = Object.keys(sel).filter(function (k) { return sel[k]; });
+    var cards = vd.querySelectorAll(".dc"), i;
+    for (i = 0; i < cards.length; i++) {
+      var t = TECH[cards[i].getAttribute("data-id")] || [];
+      var match = !keys.length || t.some(function (x) { return sel[x]; });
+      cards[i].classList.toggle("dim", !match);
+    }
+    vd.querySelector(".dclr").hidden = !keys.length;
+  }
+
+  /* detail dialog */
+  var dm = document.createElement("div");
+  dm.className = "dm"; dm.hidden = true;
+  dm.innerHTML = '<div class="dm-bg" data-close></div><div class="dm-p" role="dialog" aria-modal="true" aria-labelledby="dm-t" tabindex="-1"><button type="button" class="dm-x" aria-label="Close" data-close>✕</button><div class="dm-img"></div><div class="dm-body"></div></div>';
+  document.body.appendChild(dm);
+  var lastFocus = null;
+  function openDetail(id) {
+    var p = P[id], d = DETAIL[id], tech = TECH[id] || [];
+    var rows = [];
+    if (p.spec) rows.push(["Spec", p.spec.replace(/\n/g, " ")]);
+    if (d) d.specs.forEach(function (r) { rows.push(r); });
+    var h = '<div class="dm-type">' + esc(p.type) + '</div><h3 id="dm-t">' + esc(p.name) + '</h3>';
+    if (d) h += '<p class="dm-tag">' + esc(d.tagline) + '</p><p class="dm-desc">' + esc(d.desc) + '</p>';
+    if (rows.length) h += '<dl class="dm-spec">' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join("") + '</dl>';
+    if (tech.length) h += '<div class="dm-lab">Technology</div><ul class="dm-chips">' + tech.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>';
+    if (d && d.indications.length) h += '<div class="dm-lab">' + esc(indLabel(id)) + '</div><ul class="dm-chips">' + d.indications.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>';
+    if (!d) h += '<p class="dm-note">' + (SAME_AS_70[id] ? "iLEAD® 70과 같은 내용이며 용량만 다릅니다." : "상세 자료는 준비 중입니다.") + '</p>';
+    dm.querySelector(".dm-img").innerHTML = '<div style="--pc:' + COLORS[id] + '">' + dTile(id) + '</div>';
+    dm.querySelector(".dm-img img") && dm.querySelector(".dm-img img").removeAttribute("loading");
+    dm.querySelector(".dm-body").style.setProperty("--pc", COLORS[id]);
+    dm.querySelector(".dm-body").innerHTML = h;
+    lastFocus = document.activeElement;
+    dm.hidden = false;
+    try { document.documentElement.style.overflow = "hidden"; } catch (e) {}
+    dm.querySelector(".dm-p").scrollTop = 0;
+    dm.querySelector(".dm-x").focus();
+  }
+  function closeDetail() {
+    dm.hidden = true;
+    try { document.documentElement.style.overflow = ""; } catch (e) {}
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  dm.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) closeDetail(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !dm.hidden) closeDetail(); });
+
+  vd.addEventListener("click", function (e) {
+    var chip = e.target.closest(".dchip");
+    if (chip) { var t = chip.getAttribute("data-t"); sel[t] = !sel[t]; chip.setAttribute("aria-pressed", String(!!sel[t])); applyFilter(); return; }
+    if (e.target.closest(".dclr")) {
+      sel = {}; var cs = vd.querySelectorAll(".dchip"); for (var i = 0; i < cs.length; i++) cs[i].setAttribute("aria-pressed", "false"); applyFilter(); return;
+    }
+    var nb = e.target.closest(".dnav button");
+    if (nb) { var el = document.getElementById("ds-" + nb.getAttribute("data-s")); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    var card = e.target.closest(".dc");
+    if (card) openDetail(card.getAttribute("data-id"));
+  });
+
+  /* highlight the section in view (none while the hero is on screen) */
+  var navBtns = vd.querySelectorAll(".dnav button"), secEls = vd.querySelectorAll(".ds"), navTick = false;
+  function markNav() {
+    navTick = false;
+    if (vd.hidden) return;
+    var line = window.innerHeight * 0.35, cur = -1, k;
+    for (k = 0; k < secEls.length; k++) if (secEls[k].getBoundingClientRect().top <= line) cur = k;
+    for (k = 0; k < navBtns.length; k++) navBtns[k].setAttribute("aria-current", String(Number(navBtns[k].getAttribute("data-s")) === cur));
+  }
+  window.addEventListener("scroll", function () { if (!navTick) { navTick = true; window.requestAnimationFrame(markNav); } }, { passive: true });
+
+
+  /* ---------- Book tab (page flip) ---------- */
+  var vb = document.getElementById("v-book");
+  var BOOK_TOC_D = [["표지", 1], ["개요", 2], ["Filler", 4], ["Biostimulator", 10], ["Skin Booster", 13], ["Other", 19]];
+  var pf = null, bookCur = 0;
+  var ICON_L = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>';
+  var ICON_R = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>';
+  var ICON_F = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>';
+  /* clickable product cards on the overview pages (positions in % of the page), each opens that product's brochure */
+  var BOOK_HOT_D = {"2": [{"p": 6, "n": "iBody® SS", "l": 6, "t": 17.4, "w": 29.3, "h": 25.9}, {"p": 7, "n": "iLEAD® 70", "l": 35.3, "t": 17.4, "w": 29.3, "h": 25.9}, {"p": 8, "n": "iLEAD® 100", "l": 64.7, "t": 17.4, "w": 29.3, "h": 25.9}, {"p": 4, "n": "iLEAD®", "l": 6, "t": 53.4, "w": 27.9, "h": 15.7}, {"p": 5, "n": "iLEAD® X", "l": 36.1, "t": 53.4, "w": 27.9, "h": 15.7}, {"p": 9, "n": "CAHAFiLL", "l": 66.1, "t": 53.4, "w": 27.9, "h": 15.7}, {"p": 10, "n": "aesPlla", "l": 6, "t": 75.5, "w": 27.9, "h": 15.7}, {"p": 11, "n": "PiNkLLA", "l": 36.1, "t": 75.5, "w": 27.9, "h": 15.7}, {"p": 12, "n": "PLORÉ", "l": 66.1, "t": 75.5, "w": 27.9, "h": 15.7}], "3": [{"p": 13, "n": "ORGANEX", "l": 6, "t": 17.4, "w": 29.3, "h": 25.9}, {"p": 14, "n": "COLLABORNE", "l": 35.3, "t": 17.4, "w": 29.3, "h": 25.9}, {"p": 15, "n": "PNAD", "l": 64.7, "t": 17.4, "w": 29.3, "h": 25.9}, {"p": 16, "n": "i·JUV™", "l": 6, "t": 53.4, "w": 27.9, "h": 15.7}, {"p": 17, "n": "i·NOVA", "l": 36.1, "t": 53.4, "w": 27.9, "h": 15.7}, {"p": 18, "n": "EXOJUV", "l": 66.1, "t": 53.4, "w": 27.9, "h": 15.7}, {"p": 19, "n": "OptiPen (NovaPen)", "l": 6, "t": 75.5, "w": 27.9, "h": 15.7}, {"p": 20, "n": "Hejeubo", "l": 36.1, "t": 75.5, "w": 27.9, "h": 15.7}, {"p": 21, "n": "Lidocaine Cream", "l": 66.1, "t": 75.5, "w": 27.9, "h": 15.7}]};
+  var BOOK_HOT_M = {"2": [{"p": 6, "n": "iLEAD®", "l": 8.4, "t": 20.6, "w": 39.4, "h": 21.2}, {"p": 7, "n": "iLEAD® X", "l": 52.2, "t": 20.6, "w": 39.4, "h": 21.2}, {"p": 8, "n": "iBody® SS", "l": 8.4, "t": 45.9, "w": 39.4, "h": 21.2}, {"p": 9, "n": "iLEAD® 70", "l": 52.2, "t": 45.9, "w": 39.4, "h": 21.2}, {"p": 10, "n": "iLEAD® 100", "l": 8.4, "t": 71.2, "w": 39.4, "h": 21.2}, {"p": 11, "n": "CAHAFiLL", "l": 52.2, "t": 71.2, "w": 39.4, "h": 21.2}], "3": [{"p": 12, "n": "aesPlla", "l": 8.4, "t": 20.6, "w": 83.2, "h": 18.5}, {"p": 13, "n": "PiNkLLA", "l": 8.4, "t": 47.2, "w": 83.2, "h": 18.5}, {"p": 14, "n": "PLORÉ", "l": 8.4, "t": 73.8, "w": 83.2, "h": 18.5}], "4": [{"p": 15, "n": "ORGANEX", "l": 8.4, "t": 20.6, "w": 39.4, "h": 21.2}, {"p": 16, "n": "COLLABORNE", "l": 52.2, "t": 20.6, "w": 39.4, "h": 21.2}, {"p": 17, "n": "PNAD", "l": 8.4, "t": 45.9, "w": 39.4, "h": 21.2}, {"p": 18, "n": "i·JUV™", "l": 52.2, "t": 45.9, "w": 39.4, "h": 21.2}, {"p": 19, "n": "i·NOVA", "l": 8.4, "t": 71.2, "w": 39.4, "h": 21.2}, {"p": 20, "n": "EXOJUV", "l": 52.2, "t": 71.2, "w": 39.4, "h": 21.2}], "5": [{"p": 21, "n": "OptiPen (NovaPen)", "l": 8.4, "t": 20.6, "w": 83.2, "h": 18.5}, {"p": 22, "n": "Hejeubo", "l": 8.4, "t": 47.2, "w": 83.2, "h": 18.5}, {"p": 23, "n": "Lidocaine Cream", "l": 8.4, "t": 73.8, "w": 83.2, "h": 18.5}]};
+  function pgList(pre, nums) { return nums.map(function (n) { return pre + (n < 10 ? "0" : "") + n + ".webp"; }); }
+  function range(a, b) { var r = []; for (var x = a; x <= b; x++) r.push(x); return r; }
+  var BK_D = { minW: 200, w: 910, h: 1287, maxW: 1000, maxH: 1414, toc: BOOK_TOC_D, hot: BOOK_HOT_D, pages: pgList("book/p", [1, 2, 3]).concat(pgList("book/d", range(1, 18)), pgList("book/p", [46])) };
+  var BK_M = { minW: 300, w: 1000, h: 1780, maxW: 1000, maxH: 1780, hot: BOOK_HOT_M, pages: pgList("book/m", [1, 2, 3, 4, 5]).concat(pgList("book/e", range(1, 18)), pgList("book/m", [48])),
+    toc: [["표지", 1], ["개요", 2], ["Filler", 6], ["Biostimulator", 12], ["Skin Booster", 15], ["Other", 21]] };
+  /* summary: cover + overview + back cover only (no brochure pages, so no jump links) */
+  var BK_DS = { minW: 200, w: 910, h: 1287, maxW: 1000, maxH: 1414, hot: {}, pages: pgList("book/p", [1, 2, 3, 46]), toc: [["표지", 1], ["개요", 2], ["뒷표지", 4]] };
+  var BK_MS = { minW: 300, w: 1000, h: 1780, maxW: 1000, maxH: 1780, hot: {}, pages: pgList("book/m", [1, 2, 3, 4, 5, 48]),
+    toc: [["표지", 1], ["Filler", 2], ["Biostimulator", 3], ["Skin Booster", 4], ["Other", 5]] };
+  var phoneMQ = window.matchMedia("(max-width: 700px)");
+  var bookKind = "full";
+  function pickBK() { var ph = phoneMQ.matches; return bookKind === "summary" ? (ph ? BK_MS : BK_DS) : (ph ? BK_M : BK_D); }
+  var BK = pickBK(), BOOK_N = BK.pages.length;
+  var ICON_Z = '<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>';
+  function bookPagesHTML() {
+    var h = "";
+    for (var bi = 1; bi <= BK.pages.length; bi++) {
+      var hs = (BK.hot[bi] || []).map(function (x) {
+        return '<button type="button" class="bk-hot" data-goto="' + x.p + '" style="left:' + x.l + '%;top:' + x.t + '%;width:' + x.w + '%;height:' + x.h + '%" aria-label="' + esc(x.n) + ', ' + x.p + '쪽으로 이동"></button>';
+      }).join("");
+      h += '<div class="bpg"><img data-src="' + BK.pages[bi - 1] + '" alt="' + bi + '쪽" draggable="false">' + hs + '</div>';
+    }
+    return h;
+  }
+  function tocHTML() { return BK.toc.map(function (t, i) { return '<button type="button" data-p="' + t[1] + '" data-i="' + i + '">' + esc(t[0]) + '</button>'; }).join(""); }
+  vb.innerHTML =
+    '<div class="bk-bar"><div class="in"><button type="button" class="bk-btn" id="bk-prev" aria-label="이전 페이지">' + ICON_L + '</button><span class="bk-stat" id="bk-stat" aria-live="polite"></span>' +
+    '<button type="button" class="bk-btn" id="bk-next" aria-label="다음 페이지">' + ICON_R + '</button>' +
+    '<div class="bk-toc" id="bk-toc">' + tocHTML() + '</div>' +
+    '<button type="button" class="bk-btn" id="bk-zoom" aria-label="페이지 확대">' + ICON_Z + '</button>' +
+    '<button type="button" class="bk-btn" id="bk-full" aria-label="전체 화면" hidden>' + ICON_F + '</button></div></div>' +
+    '<div class="bk-stage" id="bk-stage"><div class="bk" id="bk">' + bookPagesHTML() + '</div></div>' +
+    '<div class="bk-zv" id="bk-zv" hidden><div class="bk-zv-top"><span>두 손가락으로 확대하거나 스크롤해서 보세요</span><button type="button" class="bk-btn" id="bk-zclose" aria-label="확대 닫기">✕</button></div><div class="bk-zv-sc" id="bk-zsc"></div></div>' +
+    '<p class="bk-hint" id="bk-hint">페이지를 넘기거나, 개요에서 제품을 눌러 상세 페이지로 이동 · 돋보기로 확대</p>';
+
+  function bookLabel(p) {
+    var portrait = pf && pf.getOrientation && pf.getOrientation() === "portrait";
+    if (portrait || p <= 0 || p >= BOOK_N - 1) return (p + 1) + " / " + BOOK_N;
+    var left = p % 2 === 1 ? p : p - 1;
+    return (left + 1) + "–" + (left + 2) + " / " + BOOK_N;
+  }
+  function bookUI(p) {
+    bookCur = p;
+    var st = document.getElementById("bk-stat"); if (st) st.textContent = bookLabel(p);
+    var portrait = pf && pf.getOrientation && pf.getOrientation() === "portrait";
+    var pg1 = (portrait || p <= 0) ? p + 1 : (p % 2 === 1 ? p + 1 : p);   // first visible page, 1-based
+    var btns = vb.querySelectorAll("#bk-toc button"), cur = 0, k;
+    for (k = 0; k < btns.length; k++) if (Number(btns[k].getAttribute("data-p")) <= pg1) cur = k;
+    for (k = 0; k < btns.length; k++) btns[k].setAttribute("aria-current", String(k === cur));
+    /* closed book (front or back cover) sits in the middle instead of on one half */
+    document.getElementById("bk").style.transform = (!portrait && p <= 0) ? "translateX(-25%)" : (!portrait && p >= BOOK_N - 1) ? "translateX(25%)" : "";
+    document.getElementById("bk-prev").disabled = p <= 0;
+    document.getElementById("bk-next").disabled = p >= BOOK_N - 1;
+  }
+  function openZoom() {
+    var i = pf.getCurrentPageIndex(), idx = [i];
+    if (pf.getOrientation() !== "portrait" && i > 0 && i < BOOK_N - 1) { var l = i % 2 === 1 ? i : i - 1; idx = [l, l + 1]; }
+    document.getElementById("bk-zsc").innerHTML = idx.map(function (k) { var n = k + 1; return '<img src="' + BK.pages[k] + '" alt="' + n + '쪽">'; }).join("");
+    var zv = document.getElementById("bk-zv"); zv.hidden = false; zv.querySelector(".bk-zv-sc").scrollTo(0, 0);
+    try { document.documentElement.style.overflow = "hidden"; } catch (e) {}
+    document.getElementById("bk-zclose").focus();
+  }
+  function closeZoom() {
+    document.getElementById("bk-zv").hidden = true;
+    try { document.documentElement.style.overflow = ""; } catch (e) {}
+  }
+  function initBook() {
+    if (pf) { pf.update(); return; }
+    if (!window.St || !window.St.PageFlip) {
+      document.getElementById("bk").outerHTML = '<p class="bk-fail">책 넘김 라이브러리를 불러오지 못했어요. 네트워크를 확인하고 다시 열어 주세요.</p>'; return;
+    }
+    var host = document.getElementById("bk"), imgs = host.querySelectorAll("img"), k;
+    for (k = 0; k < imgs.length; k++) imgs[k].src = imgs[k].getAttribute("data-src");
+    pf = new window.St.PageFlip(host, { width: BK.w, height: BK.h, size: "stretch", minWidth: BK.minW, maxWidth: BK.maxW, minHeight: Math.round(BK.minW * BK.h / BK.w), maxHeight: BK.maxH,
+      showCover: true, maxShadowOpacity: 0.45, mobileScrollSupport: false, flippingTime: 750, usePortrait: true, startPage: 0, drawShadow: true });
+    pf.loadFromHTML(host.querySelectorAll(".bpg"));
+    pf.on("flip", function (e) { bookUI(e.data); });
+    pf.on("changeOrientation", function () { bookUI(pf.getCurrentPageIndex()); });
+    bookUI(0);
+    try { if (document.fullscreenEnabled) document.getElementById("bk-full").hidden = false; } catch (e) {}
+  }
+  vb.addEventListener("click", function (e) {
+    if (!pf) return;
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.id === "bk-prev") pf.flipPrev();
+    else if (b.id === "bk-next") pf.flipNext();
+    else if (b.id === "bk-full") {
+      try { if (document.fullscreenElement) document.exitFullscreen(); else vb.requestFullscreen(); } catch (er) {}
+    } else if (b.hasAttribute("data-p")) pf.flip(Number(b.getAttribute("data-p")) - 1);
+    else if (b.hasAttribute("data-goto")) pf.flip(Number(b.getAttribute("data-goto")) - 1);
+    else if (b.id === "bk-zoom") openZoom();
+    else if (b.id === "bk-zclose") closeZoom();
+  });
+  function rebuildBook() {
+    var hint = document.getElementById("bk-hint");
+    if (hint) hint.textContent = bookKind === "summary" ? "표지와 개요만 담은 요약본이에요 · 돋보기로 확대" : "페이지를 넘기거나, 개요에서 제품을 눌러 상세 페이지로 이동 · 돋보기로 확대";
+    var want = pickBK();
+    if (want === BK) { if (!vb.hidden) initBook(); return; }
+    BK = want; BOOK_N = BK.pages.length;
+    if (pf) { try { pf.destroy(); } catch (er) {} pf = null; }
+    document.getElementById("bk-stage").innerHTML = '<div class="bk" id="bk">' + bookPagesHTML() + '</div>';
+    document.getElementById("bk-toc").innerHTML = tocHTML();
+    if (!vb.hidden) initBook();
+  }
+  if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", rebuildBook); else phoneMQ.addListener(rebuildBook);
+  document.addEventListener("fullscreenchange", function () { if (pf) setTimeout(function () { pf.update(); }, 120); });
+  document.addEventListener("keydown", function (e) {
+    if (vb.hidden || !pf || !dm.hidden) return;
+    if (!document.getElementById("bk-zv").hidden) { if (e.key === "Escape") closeZoom(); return; }
+    if (e.key === "ArrowRight") pf.flipNext(); else if (e.key === "ArrowLeft") pf.flipPrev();
+  });
+
+  /* tabs: #classic (default), #develop and #book */
+  var tabLinks = document.querySelectorAll(".tabbar a");
+  function route() {
+    var view = "book"; /* book-only build */
+    var isBook = view === "book" || view === "summary";
+    vp.hidden = view !== "classic"; vd.hidden = view !== "develop"; vb.hidden = !isBook;
+    document.body.classList.toggle("view-book", isBook);
+    if (!isBook && document.getElementById("bk-zv")) closeZoom();
+    for (var i = 0; i < tabLinks.length; i++) tabLinks[i].setAttribute("aria-current", tabLinks[i].getAttribute("href") === "#" + view ? "page" : "false");
+    if (view === "classic") window.dispatchEvent(new Event("resize"));
+    if (!dm.hidden) closeDetail();
+    window.scrollTo(0, 0);
+    markNav();
+    if (isBook) { bookKind = view === "summary" ? "summary" : "full"; rebuildBook(); }
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
+})();
+</script>
+
+
+</body></html>
