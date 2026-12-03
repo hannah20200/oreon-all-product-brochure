@@ -270,8 +270,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (prefers-reduced-motion: reduce) { .dt, .dc, .dchip { transition: none; } .dc:hover .dt { transform: none; } }
 
 /* ===== book tab ===== */
-#v-book { background: #1B2432; color: #fff; min-height: calc(100vh - 47px); }
-.bk-bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 46px); z-index: 20; background: #141C28; border-bottom: 1px solid rgba(255,255,255,.08); }
+#v-book { background: #1B2432; color: #fff; min-height: 100vh; }
+.bk-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: #141C28; border-bottom: 1px solid rgba(255,255,255,.08); }
 .bk-bar .in { max-width: 1380px; margin-inline: auto; display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }
 .bk-btn { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: transparent; color: #fff; cursor: pointer; }
 .bk-btn:hover:not(:disabled) { background: rgba(255,255,255,.12); }
@@ -283,7 +283,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bk-toc button { flex: none; font: inherit; font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #B4BFCE; cursor: pointer; white-space: nowrap; }
 .bk-toc button:hover { color: #fff; background: rgba(255,255,255,.10); }
 .bk-toc button[aria-current="true"] { background: #fff; color: #12233F; }
-.bk-stage { overflow-x: clip; max-width: 1380px; margin-inline: auto; height: calc(100vh - 47px - 59px - 46px); min-height: 440px; padding: 14px max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px)); }
+.bk-stage { overflow: clip; max-width: 1380px; margin-inline: auto; height: calc(100vh - 59px - 46px); min-height: 440px; padding: 14px max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px)); }
 .bk { width: 100%; height: 100%; transition: transform .55s ease; }
 @media (prefers-reduced-motion: reduce) { .bk { transition: none; } }
 .bk .bpg { background: #fff; overflow: hidden; }
