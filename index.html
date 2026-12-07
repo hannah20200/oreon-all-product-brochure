@@ -281,6 +281,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bk-tone .sw { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.85); background: conic-gradient(#D9A21E, #D96A2A, #C83A32, #B03A9C, #6A3FC8, #2F4FD8, #16A39A, #7AA83A, #D9A21E); }
 .bk-tone[aria-pressed="true"] .sw { background: #0D1B3A; }
 .bk-btn:focus-visible, .bk-toc button:focus-visible { outline: 2px solid #33B6BD; outline-offset: 2px; }
+.bk-pager { display: contents; }   /* computer: the arrows stay in the top bar */
 .bk-stat { flex: none; min-width: 84px; text-align: center; font-size: 13px; color: #A4AAB4; font-variant-numeric: tabular-nums; }
 .bk-toc { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .bk-toc::-webkit-scrollbar { display: none; }
@@ -308,10 +309,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .bk-bar .in { gap: 8px; padding-block: 8px; }
   .bk-btn { width: 36px; height: 36px; }
   .bk-stat { min-width: 58px; font-size: 12.5px; }
-  /* phone: the section list gets its own row under the arrows - in one row it had ~100 px and cut its buttons off */
-  .bk-bar .in { flex-wrap: wrap; row-gap: 6px; }
-  .bk-toc { order: 9; flex: 1 0 100%; }
-  .bk-tone { margin-left: auto; }
+  /* phone (owner, 2026-12: "위에 있는 버튼 한 줄에 보이게 / 페이지 넘기는 버튼은 하단에 배치"): the top bar is ONE row - sections (scrolling sideways)
+     + colour / zoom / full screen; the page arrows and the page count sit in a bar at the bottom of the screen */
+  .bk-pager { display: flex; align-items: center; justify-content: center; gap: 22px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 8px 16px calc(env(safe-area-inset-bottom, 0px) + 8px); background: #050608; border-top: 1px solid rgba(255,255,255,.06); }
+  .bk-pager .bk-btn { width: 42px; height: 42px; }
+  .bk-pager .bk-stat { min-width: 64px; font-size: 13.5px; }
+  #v-book:not([hidden]) { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 59px); }
   .bk-stage { height: calc(100vh - 52px - 34px); height: calc(100dvh - 52px - 34px); min-height: 360px; padding: 6px max(4px, env(safe-area-inset-right, 0px)) 0 max(4px, env(safe-area-inset-left, 0px)); }
   .bk-hint { height: 34px; font-size: 11.5px; padding-inline: 12px; text-align: center; line-height: 1.35; }
   #v-book { min-height: 100vh; }
@@ -329,7 +333,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .bk-th[aria-current="true"] img { outline-color: #E6E9EE; opacity: 1; }
   .bk-th:focus-visible img { outline-color: #fff; }
   .bk-hint { display: none; }
-  .bk-stage { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); overflow: hidden; }
+  .bk-stage { padding-bottom: 6px; overflow: hidden; }
 }
 .bk-fail { padding: 60px 20px; text-align: center; color: #A4AAB4; }
 </style>
@@ -607,8 +611,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
   function tocHTML() { return BK.toc.map(function (t, i) { return '<button type="button" data-p="' + t[1] + '" data-i="' + i + '">' + esc(t[0]) + '</button>'; }).join(""); }
   vb.innerHTML =
-    '<div class="bk-bar"><div class="in"><button type="button" class="bk-btn" id="bk-prev" aria-label="이전 페이지">' + ICON_L + '</button><span class="bk-stat" id="bk-stat" aria-live="polite"></span>' +
-    '<button type="button" class="bk-btn" id="bk-next" aria-label="다음 페이지">' + ICON_R + '</button>' +
+    '<div class="bk-bar"><div class="in"><div class="bk-pager"><button type="button" class="bk-btn" id="bk-prev" aria-label="이전 페이지">' + ICON_L + '</button><span class="bk-stat" id="bk-stat" aria-live="polite"></span>' +
+    '<button type="button" class="bk-btn" id="bk-next" aria-label="다음 페이지">' + ICON_R + '</button></div>' +
     '<div class="bk-toc" id="bk-toc">' + tocHTML() + '</div>' +
     '<button type="button" class="bk-btn bk-tone" id="bk-tone" aria-pressed="' + (bookTone === "color") + '" aria-label="' + (bookTone === "color" ? "네이비 버전" : "컬러 버전") + '" title="네이비 / 컬러 버전 바꾸기"><span class="sw"></span></button>' +
     '<button type="button" class="bk-btn" id="bk-zoom" aria-label="페이지 확대">' + ICON_Z + '</button>' +
