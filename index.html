@@ -307,6 +307,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .bk-bar .in { gap: 8px; padding-block: 8px; }
   .bk-btn { width: 36px; height: 36px; }
   .bk-stat { min-width: 58px; font-size: 12.5px; }
+  /* phone: the section list gets its own row under the arrows - in one row it had ~100 px and cut its buttons off */
+  .bk-bar .in { flex-wrap: wrap; row-gap: 6px; }
+  .bk-toc { order: 9; flex: 1 0 100%; }
+  .bk-tone { margin-left: auto; }
   .bk-stage { height: calc(100vh - 52px - 34px); height: calc(100dvh - 52px - 34px); min-height: 360px; padding: 6px max(4px, env(safe-area-inset-right, 0px)) 0 max(4px, env(safe-area-inset-left, 0px)); }
   .bk-hint { height: 34px; font-size: 11.5px; padding-inline: 12px; text-align: center; line-height: 1.35; }
   #v-book { min-height: 100vh; }
@@ -626,6 +630,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var btns = vb.querySelectorAll("#bk-toc button"), cur = 0, k;
     for (k = 0; k < btns.length; k++) if (Number(btns[k].getAttribute("data-p")) <= pg1) cur = k;
     for (k = 0; k < btns.length; k++) btns[k].setAttribute("aria-current", String(k === cur));
+    /* keep the current section's button fully in view when the section list scrolls sideways (phone) */
+    var toc = document.getElementById("bk-toc"), cb = btns[cur];
+    if (toc && cb && toc.scrollWidth > toc.clientWidth) {
+      var tr = toc.getBoundingClientRect(), br = cb.getBoundingClientRect();
+      if (br.left < tr.left) toc.scrollLeft -= tr.left - br.left + 8; else if (br.right > tr.right) toc.scrollLeft += br.right - tr.right + 8;
+    }
     /* closed book (front or back cover) sits in the middle instead of on one half */
     document.getElementById("bk").style.transform = (!portrait && p <= 0) ? "translateX(-25%)" : (!portrait && p >= BOOK_N - 1) ? "translateX(25%)" : "";
     document.getElementById("bk-prev").disabled = p <= 0;
