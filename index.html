@@ -277,9 +277,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bk-btn { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: transparent; color: #fff; cursor: pointer; }
 .bk-btn:hover:not(:disabled) { background: rgba(255,255,255,.12); }
 .bk-btn:disabled { opacity: .3; cursor: default; }
-/* navy / colour version switch: the swatch shows the version a tap switches TO */
-.bk-tone .sw { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.85); background: conic-gradient(#D9A21E, #D96A2A, #C83A32, #B03A9C, #6A3FC8, #2F4FD8, #16A39A, #7AA83A, #D9A21E); }
-.bk-tone[aria-pressed="true"] .sw { background: #0D1B3A; }
+/* version menu (블루 / 실버 / 베이지 / 제품별 컬러): the button's swatch shows the version on screen, a tap opens the list */
+.bk-ver { position: relative; flex: none; }
+.sw { flex: none; display: block; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.85); }
+.sw.v-blue { background: radial-gradient(circle at 78% 22%, #C7F2FD 0 14%, #2F8FE8 34%, #03205E 70%); }
+.sw.v-silver { background: linear-gradient(150deg, #F5F8FD, #C9D5EA 60%, #9FB1D2); }
+.sw.v-beige { background: linear-gradient(150deg, #F7EEE9, #DCC4B6 60%, #A77F68); }
+.sw.v-color { background: conic-gradient(#D9A21E, #D96A2A, #C83A32, #B03A9C, #6A3FC8, #2F4FD8, #16A39A, #7AA83A, #D9A21E); }
+.bk-vm { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; min-width: 168px; padding: 6px; border-radius: 14px; background: #14161C; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+.bk-vm[hidden] { display: none; }
+.bk-vm button { display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; font-size: 14px; font-weight: 500; text-align: left; padding: 9px 10px; border: 0; border-radius: 9px; background: transparent; color: #C9CED6; cursor: pointer; white-space: nowrap; }
+.bk-vm button:hover { background: rgba(255,255,255,.08); color: #fff; }
+.bk-vm button[aria-checked="true"] { color: #fff; background: rgba(255,255,255,.12); }
+.bk-vm button[aria-checked="true"]::after { content: "✓"; margin-left: auto; font-size: 13px; }
 .bk-btn:focus-visible, .bk-toc button:focus-visible { outline: 2px solid #33B6BD; outline-offset: 2px; }
 .bk-pager { display: contents; }   /* computer: the arrows stay in the top bar */
 .bk-stat { flex: none; min-width: 84px; text-align: center; font-size: 13px; color: #A4AAB4; font-variant-numeric: tabular-nums; }
@@ -586,9 +596,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
      The navy version stays the default; the switch in the toolbar (or ?tone=color in the address) picks the colour one, remembered on this device. */
   function toned(bk, pre, colorPre) { var o = {}; for (var k in bk) o[k] = bk[k]; o.pages = bk.pages.map(function (u) { return u.indexOf(pre) === 0 ? colorPre + u.slice(pre.length) : u; }); return o; }
   var BK_DC = toned(BK_D, "book/d", "book/c"), BK_MC = toned(BK_M, "book/e", "book/f");
-  var bookTone = "navy";
-  try { bookTone = localStorage.getItem("oreon-book-tone") === "color" ? "color" : "navy"; } catch (e) {}
-  try { var tq = /[?&]tone=(color|navy)/.exec(location.search); if (tq) bookTone = tq[1]; } catch (e) {}
+  /* THREE VERSIONS (owner, 2026-12: "이 표지 3개를 기준으로 3가지 버전 만들어줘"), one per cover: silver (book/, the default), blue (book/blue/),
+     beige (book/beige/) - each with its own cover, overview, back cover and detail-page colour (tools/mkversions.py) - plus the colour version above.
+     The menu in the toolbar picks one (remembered on this device); ?v=blue|silver|beige|color in the address too (?tone=color still works). */
+  var VERS = [["blue", "블루"], ["silver", "실버"], ["beige", "베이지"], ["color", "제품별 컬러"]];
+  function verBK(bk, v) { var o = {}; for (var k in bk) o[k] = bk[k]; o.pages = bk.pages.map(function (u) { return "book/" + v + "/" + u.slice(5); }); return o; }
+  var BK_VER = {};
+  var bookVer = "silver";
+  try { var sv = localStorage.getItem("oreon-book-ver"); if (sv) bookVer = sv; else if (localStorage.getItem("oreon-book-tone") === "color") bookVer = "color"; } catch (e) {}
+  try { var tq = /[?&]tone=(color|navy)/.exec(location.search); if (tq) bookVer = tq[1] === "color" ? "color" : "silver";
+        var vq = /[?&]v=(blue|silver|beige|color)/.exec(location.search); if (vq) bookVer = vq[1]; } catch (e) {}
+  if (!VERS.some(function (x) { return x[0] === bookVer; })) bookVer = "silver";
   var bookStart = 0;
   /* summary: cover + overview + back cover only (no brochure pages, so no jump links) */
   var BK_DS = { minW: 200, w: 910, h: 1287, maxW: 1000, maxH: 1414, hot: {}, pages: pgList("book/p", [1, 2, 3, 46]), toc: [["표지", 1], ["개요", 2], ["뒷표지", 4]] };
@@ -596,7 +614,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     toc: [["표지", 1], ["Filler", 2], ["Biostimulator", 3], ["Skin Booster", 4], ["Other", 5]] };
   var phoneMQ = window.matchMedia("(max-width: 700px)");
   var bookKind = "full";
-  function pickBK() { var ph = phoneMQ.matches; return bookKind === "summary" ? (ph ? BK_MS : BK_DS) : bookTone === "color" ? (ph ? BK_MC : BK_DC) : (ph ? BK_M : BK_D); }
+  function pickBK() {
+    var ph = phoneMQ.matches, base = bookKind === "summary" ? (ph ? BK_MS : BK_DS) : (ph ? BK_M : BK_D);
+    if (bookVer === "color") return bookKind === "summary" ? base : (ph ? BK_MC : BK_DC);   // the colour version shares the silver cover and overview
+    if (bookVer === "silver") return base;
+    var key = bookVer + (bookKind === "summary" ? "S" : "") + (ph ? "M" : "D");
+    return BK_VER[key] || (BK_VER[key] = verBK(base, bookVer));
+  }
   var BK = pickBK(), BOOK_N = BK.pages.length;
   var ICON_Z = '<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg>';
   function bookPagesHTML() {
@@ -614,7 +638,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     '<div class="bk-bar"><div class="in"><div class="bk-pager"><button type="button" class="bk-btn" id="bk-prev" aria-label="이전 페이지">' + ICON_L + '</button><span class="bk-stat" id="bk-stat" aria-live="polite"></span>' +
     '<button type="button" class="bk-btn" id="bk-next" aria-label="다음 페이지">' + ICON_R + '</button></div>' +
     '<div class="bk-toc" id="bk-toc">' + tocHTML() + '</div>' +
-    '<button type="button" class="bk-btn bk-tone" id="bk-tone" aria-pressed="' + (bookTone === "color") + '" aria-label="' + (bookTone === "color" ? "네이비 버전" : "컬러 버전") + '" title="네이비 / 컬러 버전 바꾸기"><span class="sw"></span></button>' +
+    '<div class="bk-ver"><button type="button" class="bk-btn bk-tone" id="bk-tone" aria-haspopup="true" aria-expanded="false" aria-label="버전 바꾸기 (지금: ' + verName(bookVer) + ')" title="버전 바꾸기"><span class="sw v-' + bookVer + '"></span></button>' +
+    '<div class="bk-vm" id="bk-vm" role="menu" hidden>' + VERS.map(function (x) { return '<button type="button" role="menuitemradio" data-ver="' + x[0] + '" aria-checked="' + (x[0] === bookVer) + '"><span class="sw v-' + x[0] + '"></span>' + x[1] + '</button>'; }).join("") + '</div></div>' +
     '<button type="button" class="bk-btn" id="bk-zoom" aria-label="페이지 확대">' + ICON_Z + '</button>' +
     '<button type="button" class="bk-btn" id="bk-full" aria-label="전체 화면" hidden>' + ICON_F + '</button></div></div>' +
     '<div class="bk-stage" id="bk-stage"><div class="bk" id="bk">' + bookPagesHTML() + '</div></div>' +
@@ -702,14 +727,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     } else if (b.hasAttribute("data-p")) pf.flip(Number(b.getAttribute("data-p")) - 1);
     else if (b.hasAttribute("data-goto")) pf.flip(Number(b.getAttribute("data-goto")) - 1);
     else if (b.id === "bk-zoom") openZoom();
-    else if (b.id === "bk-tone") {   // switch navy <-> colour and stay on the same page
-      bookTone = bookTone === "color" ? "navy" : "color";
-      try { localStorage.setItem("oreon-book-tone", bookTone); } catch (er) {}
-      b.setAttribute("aria-pressed", String(bookTone === "color")); b.setAttribute("aria-label", bookTone === "color" ? "네이비 버전" : "컬러 버전");
+    else if (b.id === "bk-tone") { var m = document.getElementById("bk-vm"); m.hidden = !m.hidden; b.setAttribute("aria-expanded", String(!m.hidden)); }
+    else if (b.hasAttribute("data-ver")) {   // pick a version and stay on the same page
+      bookVer = b.getAttribute("data-ver"); closeVerMenu();
+      try { localStorage.setItem("oreon-book-ver", bookVer); } catch (er) {}
+      [].forEach.call(document.querySelectorAll("#bk-vm [data-ver]"), function (x) { x.setAttribute("aria-checked", String(x.getAttribute("data-ver") === bookVer)); });
+      var tb = document.getElementById("bk-tone"); tb.querySelector(".sw").className = "sw v-" + bookVer; tb.setAttribute("aria-label", "버전 바꾸기 (지금: " + verName(bookVer) + ")");
       bookStart = pf.getCurrentPageIndex(); rebuildBook();
     }
     else if (b.id === "bk-zclose") closeZoom();
   });
+  function verName(v) { for (var i = 0; i < VERS.length; i++) if (VERS[i][0] === v) return VERS[i][1]; return v; }
+  function closeVerMenu() { var m = document.getElementById("bk-vm"), t = document.getElementById("bk-tone"); if (m && !m.hidden) { m.hidden = true; t.setAttribute("aria-expanded", "false"); } }
+  document.addEventListener("click", function (e) { if (!e.target.closest(".bk-ver")) closeVerMenu(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeVerMenu(); });
   function rebuildBook() {
     var hint = document.getElementById("bk-hint");
     if (hint) hint.textContent = bookKind === "summary" ? "표지와 개요만 담은 요약본이에요 · 돋보기로 확대" : "페이지를 넘기거나, 개요에서 제품을 눌러 상세 페이지로 이동 · 돋보기로 확대";
