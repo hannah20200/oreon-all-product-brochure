@@ -477,7 +477,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
      ORGANEX, CAHAFiLL and Hejeubo are set to "Key effects" by the owner. Keep in sync with INDLAB_EXC in tools/detail.tpl.html. */
   var IND_BY_SEC = { "Filler": "Treatment areas", "Biostimulator": "Key effects", "Skin Booster": "Key effects", "Other Products": "Uses" };
   function indLabel(id) {
-    if (id === "organex" || id === "cahafill" || id === "hejeubo") return "Key effects";
+    if (id === "organex" || id === "hejeubo") return "Key effects";   // CAHAFiLL is back to "Treatment areas" (owner, 2026-12: its list is areas, "여기 key effects 아닌데")
     for (var i = 0; i < SECS.length; i++) if (SECS[i].ids.indexOf(id) >= 0) return IND_BY_SEC[SECS[i].label] || "Indications";
     return "Indications";
   }
