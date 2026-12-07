@@ -298,6 +298,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bk-toc button { flex: none; font: inherit; font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #A4AAB4; cursor: pointer; white-space: nowrap; }
 .bk-toc button:hover { color: #fff; background: rgba(255,255,255,.10); }
 .bk-toc button[aria-current="true"] { background: #fff; color: #0A0C10; }
+/* Cover / Overview stay put at the left while the section buttons scroll sideways under them (owner, 2026-12: "Cover overview는 고정이었으면") */
+.bk-toc button.pin { position: sticky; z-index: 2; background: #050608; box-shadow: 6px 0 0 #050608; }   /* the shadow fills the 6px gap so nothing shows between the two */
+.bk-toc button.pin { border-radius: 0; isolation: isolate; }   /* square dark backing (nothing shows through the corners); the pill is drawn by ::before */
+.bk-toc button.pin::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: transparent; }
+.bk-toc button.pin:hover { background: #050608; } .bk-toc button.pin:hover::before { background: rgba(255,255,255,.10); }
+.bk-toc button.pin[aria-current="true"] { background: #050608; } .bk-toc button.pin[aria-current="true"]::before { background: #fff; }
+.bk-toc button.pin.last { box-shadow: 14px 0 10px -6px #050608; }
+@media (max-width: 700px) { .bk-toc { gap: 2px; } .bk-toc button { padding: 7px 10px; } .bk-toc button.pin { box-shadow: 2px 0 0 #050608; } .bk-toc button.pin.last { box-shadow: 12px 0 8px -6px #050608; } }
 .bk-stage { overflow: clip; max-width: 1380px; margin-inline: auto; height: calc(100vh - 59px - 46px); min-height: 440px; padding: 14px max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px)); }
 .bk { width: 100%; height: 100%; transition: transform .55s ease; }
 .bk-stage { touch-action: pan-y pinch-zoom; }   /* horizontal swipes go to our swipe handler (page flip), vertical scroll and pinch stay with the browser */
@@ -633,7 +641,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     }
     return h;
   }
-  function tocHTML() { return BK.toc.map(function (t, i) { return '<button type="button" data-p="' + t[1] + '" data-i="' + i + '">' + esc(t[0]) + '</button>'; }).join(""); }
+  var TOC_PIN = { Cover: 1, Overview: 1 };
+  function tocHTML() { return BK.toc.map(function (t, i) { return '<button type="button"' + (TOC_PIN[t[0]] ? ' class="pin"' : '') + ' data-p="' + t[1] + '" data-i="' + i + '">' + esc(t[0]) + '</button>'; }).join(""); }
+  function tocPin() {   // sticky offsets for the pinned buttons (each sits right after the one before it)
+    var pins = vb.querySelectorAll("#bk-toc button.pin"), x = 0;
+    var gap = parseFloat(getComputedStyle(vb.querySelector("#bk-toc")).columnGap) || 0;
+    for (var i = 0; i < pins.length; i++) { pins[i].style.left = x + "px"; pins[i].classList.toggle("last", i === pins.length - 1); x += pins[i].offsetWidth + gap; }
+    return x;
+  }
   vb.innerHTML =
     '<div class="bk-bar"><div class="in"><div class="bk-pager"><button type="button" class="bk-btn" id="bk-prev" aria-label="이전 페이지">' + ICON_L + '</button><span class="bk-stat" id="bk-stat" aria-live="polite"></span>' +
     '<button type="button" class="bk-btn" id="bk-next" aria-label="다음 페이지">' + ICON_R + '</button></div>' +
@@ -661,10 +676,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     for (k = 0; k < btns.length; k++) if (Number(btns[k].getAttribute("data-p")) <= pg1) cur = k;
     for (k = 0; k < btns.length; k++) btns[k].setAttribute("aria-current", String(k === cur));
     /* keep the current section's button fully in view when the section list scrolls sideways (phone) */
-    var toc = document.getElementById("bk-toc"), cb = btns[cur];
+    var pinW = tocPin(), toc = document.getElementById("bk-toc"), cb = btns[cur];
     if (toc && cb && toc.scrollWidth > toc.clientWidth) {
-      var tr = toc.getBoundingClientRect(), br = cb.getBoundingClientRect();
-      if (br.left < tr.left) toc.scrollLeft -= tr.left - br.left + 8; else if (br.right > tr.right) toc.scrollLeft += br.right - tr.right + 8;
+      var tr = toc.getBoundingClientRect(), br = cb.getBoundingClientRect(), lim = tr.left + (cb.classList.contains("pin") ? 0 : pinW);   // not hidden under the pinned buttons
+      if (cb.classList.contains("pin")) {} else if (br.left < lim) toc.scrollLeft -= lim - br.left; else if (br.right > tr.right) toc.scrollLeft += Math.min(br.right - tr.right + 8, br.left - lim);
     }
     /* closed book (front or back cover) sits in the middle instead of on one half */
     document.getElementById("bk").style.transform = (!portrait && p <= 0) ? "translateX(-25%)" : (!portrait && p >= BOOK_N - 1) ? "translateX(25%)" : "";
