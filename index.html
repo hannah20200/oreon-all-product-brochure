@@ -587,7 +587,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   /* ---------- Book tab (page flip) ---------- */
   var vb = document.getElementById("v-book");
-  var BOOK_TOC_D = [["Cover", 1], ["Overview", 2], ["Filler", 6], ["Biostimulator", 12], ["Skin Booster", 15], ["Clinic Essentials", 21]];
+  var BOOK_TOC_D = [["Cover", 1], ["Overview", 2], ["Filler", 6], ["Biostimulator", 12], ["Skin Booster", 15], ["Clinic Essentials", 21], ["Contact", 24]];
   var pf = null, bookCur = 0;
   var ICON_L = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>';
   var ICON_R = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>';
@@ -599,7 +599,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   function range(a, b) { var r = []; for (var x = a; x <= b; x++) r.push(x); return r; }
   var BK_D = { minW: 200, w: 910, h: 1287, maxW: 1000, maxH: 1414, toc: BOOK_TOC_D, hot: BOOK_HOT_D, pages: pgList("book/p", [1, 2, 3, 4, 5]).concat(pgList("book/d", range(1, 18)), pgList("book/p", [46])) };
   var BK_M = { minW: 300, w: 1000, h: 1414, maxW: 1000, maxH: 1414, hot: BOOK_HOT_M, pages: pgList("book/m", [1, 2, 3, 4, 5]).concat(pgList("book/e", range(1, 18)), pgList("book/m", [48])),
-    toc: [["Cover", 1], ["Overview", 2], ["Filler", 6], ["Biostimulator", 12], ["Skin Booster", 15], ["Clinic Essentials", 21]] };
+    toc: [["Cover", 1], ["Overview", 2], ["Filler", 6], ["Biostimulator", 12], ["Skin Booster", 15], ["Clinic Essentials", 21], ["Contact", 24]] };
   /* colour version: the same book with each product's detail page in its own colour (book/cNN = computer, book/fNN = phone; tools/mkdetail.js --color).
      The navy version stays the default; the switch in the toolbar (or ?tone=color in the address) picks the colour one, remembered on this device. */
   function toned(bk, pre, colorPre) { var o = {}; for (var k in bk) o[k] = bk[k]; o.pages = bk.pages.map(function (u) { return u.indexOf(pre) === 0 ? colorPre + u.slice(pre.length) : u; }); return o; }
@@ -617,9 +617,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   if (!VERS.some(function (x) { return x[0] === bookVer; })) bookVer = "silver";
   var bookStart = 0;
   /* summary: cover + overview + back cover only (no brochure pages, so no jump links) */
-  var BK_DS = { minW: 200, w: 910, h: 1287, maxW: 1000, maxH: 1414, hot: {}, pages: pgList("book/p", [1, 2, 3, 4, 5, 46]), toc: [["Cover", 1], ["Filler", 2], ["Biostimulator", 3], ["Skin Booster", 4], ["Clinic Essentials", 5]] };
+  var BK_DS = { minW: 200, w: 910, h: 1287, maxW: 1000, maxH: 1414, hot: {}, pages: pgList("book/p", [1, 2, 3, 4, 5, 46]), toc: [["Cover", 1], ["Filler", 2], ["Biostimulator", 3], ["Skin Booster", 4], ["Clinic Essentials", 5], ["Contact", 6]] };
   var BK_MS = { minW: 300, w: 1000, h: 1414, maxW: 1000, maxH: 1414, hot: {}, pages: pgList("book/m", [1, 2, 3, 4, 5, 48]),
-    toc: [["Cover", 1], ["Filler", 2], ["Biostimulator", 3], ["Skin Booster", 4], ["Clinic Essentials", 5]] };
+    toc: [["Cover", 1], ["Filler", 2], ["Biostimulator", 3], ["Skin Booster", 4], ["Clinic Essentials", 5], ["Contact", 6]] };
   var phoneMQ = window.matchMedia("(max-width: 700px)");
   var bookKind = "full";
   function pickBK() {
