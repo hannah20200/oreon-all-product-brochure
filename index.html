@@ -401,7 +401,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   ];
   var RIGHT = [
     { label: "Skin Booster", note: "ECM · Collagen · NAD+ · PN · Exosome", cols: "c3", ids: ["organex", "collaborne", "pnad", "ijuv", "inova", "exojuv"] },
-    { label: "Other Products", note: "Injector · Toxin · Anesthetic", cols: "c3", ids: ["optipen", "hejeubo", "lidocaine"] }
+    { label: "Clinic Essentials", note: "Injector · Toxin · Anesthetic", cols: "c3", ids: ["optipen", "hejeubo", "lidocaine"] }
   ];
 
   /* QR (33×33 modules) opening the online book: https://hannah20200.github.io/oreon-all-product-brochure/ */
@@ -483,7 +483,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   var SECS = LEFT.concat(RIGHT);
   /* Heading for a product's list in the detail dialog: Fillers = treatment areas, Biostimulators / Skin boosters = key effects, Other = uses.
      ORGANEX, CAHAFiLL and Hejeubo are set to "Key effects" by the owner. Keep in sync with INDLAB_EXC in tools/detail.tpl.html. */
-  var IND_BY_SEC = { "Filler": "Treatment areas", "Biostimulator": "Key effects", "Skin Booster": "Key effects", "Other Products": "Uses" };
+  var IND_BY_SEC = { "Filler": "Treatment areas", "Biostimulator": "Key effects", "Skin Booster": "Key effects", "Clinic Essentials": "Uses" };
   function indLabel(id) {
     if (id === "organex" || id === "hejeubo") return "Key effects";   // CAHAFiLL is back to "Treatment areas" (owner, 2026-12: its list is areas, "여기 key effects 아닌데")
     for (var i = 0; i < SECS.length; i++) if (SECS[i].ids.indexOf(id) >= 0) return IND_BY_SEC[SECS[i].label] || "Indications";
@@ -587,7 +587,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   /* ---------- Book tab (page flip) ---------- */
   var vb = document.getElementById("v-book");
-  var BOOK_TOC_D = [["Cover", 1], ["Overview", 2], ["Filler", 6], ["Biostimulator", 12], ["Skin Booster", 15], ["Other", 21]];
+  var BOOK_TOC_D = [["Cover", 1], ["Overview", 2], ["Filler", 6], ["Biostimulator", 12], ["Skin Booster", 15], ["Clinic Essentials", 21]];
   var pf = null, bookCur = 0;
   var ICON_L = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>';
   var ICON_R = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>';
@@ -599,7 +599,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   function range(a, b) { var r = []; for (var x = a; x <= b; x++) r.push(x); return r; }
   var BK_D = { minW: 200, w: 910, h: 1287, maxW: 1000, maxH: 1414, toc: BOOK_TOC_D, hot: BOOK_HOT_D, pages: pgList("book/p", [1, 2, 3, 4, 5]).concat(pgList("book/d", range(1, 18)), pgList("book/p", [46])) };
   var BK_M = { minW: 300, w: 1000, h: 1414, maxW: 1000, maxH: 1414, hot: BOOK_HOT_M, pages: pgList("book/m", [1, 2, 3, 4, 5]).concat(pgList("book/e", range(1, 18)), pgList("book/m", [48])),
-    toc: [["Cover", 1], ["Overview", 2], ["Filler", 6], ["Biostimulator", 12], ["Skin Booster", 15], ["Other", 21]] };
+    toc: [["Cover", 1], ["Overview", 2], ["Filler", 6], ["Biostimulator", 12], ["Skin Booster", 15], ["Clinic Essentials", 21]] };
   /* colour version: the same book with each product's detail page in its own colour (book/cNN = computer, book/fNN = phone; tools/mkdetail.js --color).
      The navy version stays the default; the switch in the toolbar (or ?tone=color in the address) picks the colour one, remembered on this device. */
   function toned(bk, pre, colorPre) { var o = {}; for (var k in bk) o[k] = bk[k]; o.pages = bk.pages.map(function (u) { return u.indexOf(pre) === 0 ? colorPre + u.slice(pre.length) : u; }); return o; }
@@ -617,9 +617,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   if (!VERS.some(function (x) { return x[0] === bookVer; })) bookVer = "silver";
   var bookStart = 0;
   /* summary: cover + overview + back cover only (no brochure pages, so no jump links) */
-  var BK_DS = { minW: 200, w: 910, h: 1287, maxW: 1000, maxH: 1414, hot: {}, pages: pgList("book/p", [1, 2, 3, 4, 5, 46]), toc: [["Cover", 1], ["Filler", 2], ["Biostimulator", 3], ["Skin Booster", 4], ["Other", 5]] };
+  var BK_DS = { minW: 200, w: 910, h: 1287, maxW: 1000, maxH: 1414, hot: {}, pages: pgList("book/p", [1, 2, 3, 4, 5, 46]), toc: [["Cover", 1], ["Filler", 2], ["Biostimulator", 3], ["Skin Booster", 4], ["Clinic Essentials", 5]] };
   var BK_MS = { minW: 300, w: 1000, h: 1414, maxW: 1000, maxH: 1414, hot: {}, pages: pgList("book/m", [1, 2, 3, 4, 5, 48]),
-    toc: [["Cover", 1], ["Filler", 2], ["Biostimulator", 3], ["Skin Booster", 4], ["Other", 5]] };
+    toc: [["Cover", 1], ["Filler", 2], ["Biostimulator", 3], ["Skin Booster", 4], ["Clinic Essentials", 5]] };
   var phoneMQ = window.matchMedia("(max-width: 700px)");
   var bookKind = "full";
   function pickBK() {
